@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список работ</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+        .job-card {
+            background: #f8f9fa;
+            border-left: 5px solid #3498db;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .job-header {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .job-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .detail-item {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #7f8c8d;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .detail-value {
+            font-weight: 500;
+        }
+        .finished-yes {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .finished-no {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Все работы</h1>
+        {% for j in jobs %}
+            <div class="job-card">
+                <div class="job-header">Job ID: {{ j.id }}</div>
+                <div class="job-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Название работы:</span>
+                        <span class="detail-value">{{ j.job }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Ответственный:</span>
+                        <span class="detail-value">{{ j.leader_name }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Продолжительность (часы):</span>
+                        <span class="detail-value">{{ j.work_size }} ч</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Участники (ID):</span>
+                        <span class="detail-value">{{ j.collaborators or 'Нет' }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Статус:</span>
+                        <span class="detail-value {% if j.is_finished %}finished-yes{% else %}finished-no{% endif %}">
+                            {% if j.is_finished %}✅ Завершена{% else %}❌ Не завершена{% endif %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

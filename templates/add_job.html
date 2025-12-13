@@ -78,7 +78,6 @@
         border-color: #3498db;
     }
 
-    /* Выпадающий список */
     .dropdown-container {
         position: relative;
         width: 100%;
@@ -134,11 +133,7 @@
         transform: scale(1.1);
         cursor: pointer;
     }
-    .category-item input[type="checkbox"]:focus {
-        outline: 2px solid #3498db;
-    }
 
-    /* Чекбокс "Работа завершена" — в одну строку, чекбокс слева */
     .inline-checkbox {
         display: flex;
         align-items: center;
@@ -167,7 +162,6 @@
 </style>
 
 <script>
-    // Управление выпадающим списком
     document.addEventListener('DOMContentLoaded', function() {
         const dropdownBtn = document.querySelector('.dropdown-btn');
         const dropdownContent = document.querySelector('.dropdown-content');
@@ -177,7 +171,6 @@
             dropdownContent.classList.toggle('show');
         });
 
-        // Закрыть при клике вне
         document.addEventListener('click', function(e) {
             if (!dropdownBtn.contains(e.target)) {
                 dropdownContent.classList.remove('show');

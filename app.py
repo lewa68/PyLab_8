@@ -1,8 +1,8 @@
+from flask_login import UserMixin
 from sqlalchemy import Column, Integer, String, DateTime, Boolean, ForeignKey, Table
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import relationship
 from datetime import datetime
-from flask_login import UserMixin
 
 Base = declarative_base()
 

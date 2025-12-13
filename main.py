@@ -1,4 +1,3 @@
-# main.py
 import os
 from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
@@ -28,25 +27,28 @@ def load_user(user_id):
     session.close()
     return user
 
-def init_db():
+def init_db_if_needed():
     engine = create_engine(f'sqlite:///{DB_NAME}')
-    Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
     session = get_db_session()
 
+    if session.query(User).first():
+        session.close()
+        return
+
     users_data = [
-        {"surname": "Scott", "name": "Ridley", "age": 21, "position": "captain",
-         "speciality": "research engineer", "address": "module_1", "email": "scott_chief@mars.org"},
-        {"surname": "Smith", "name": "John", "age": 25, "position": "pilot",
-         "speciality": "flight engineer", "address": "module_1", "email": "john@mars.org"},
-        {"surname": "Brown", "name": "Alice", "age": 17, "position": "intern",
-         "speciality": "data analyst", "address": "module_1", "email": "alice@mars.org"},
-        {"surname": "Wilson", "name": "Mike", "age": 30, "position": "middle engineer",
-         "speciality": "mechanical engineer", "address": "module_2", "email": "mike@mars.org"},
-        {"surname": "Davis", "name": "Emma", "age": 28, "position": "chief scientist",
-         "speciality": "geologist", "address": "module_2", "email": "emma@mars.org"},
-        {"surname": "Taylor", "name": "Chris", "age": 16, "position": "assistant",
-         "speciality": "biologist", "address": "module_1", "email": "chris@mars.org"}
+        {"surname": "Скотт", "name": "Ридли", "age": 21, "position": "капитан",
+         "speciality": "инженер-исследователь", "address": "module_1", "email": "scott_chief@mars.org"},
+        {"surname": "Смит", "name": "Джон", "age": 25, "position": "пилот",
+         "speciality": "инженер-пилот", "address": "module_1", "email": "john@mars.org"},
+        {"surname": "Браун", "name": "Алиса", "age": 17, "position": "стажёр",
+         "speciality": "аналитик данных", "address": "module_1", "email": "alice@mars.org"},
+        {"surname": "Уилсон", "name": "Майк", "age": 30, "position": "инженер средней категории",
+         "speciality": "механик", "address": "module_2", "email": "mike@mars.org"},
+        {"surname": "Дэвис", "name": "Эмма", "age": 28, "position": "главный учёный",
+         "speciality": "геолог", "address": "module_2", "email": "emma@mars.org"},
+        {"surname": "Тейлор", "name": "Крис", "age": 16, "position": "помощник",
+         "speciality": "биолог", "address": "module_1", "email": "chris@mars.org"}
     ]
     for u in users_data:
         user = User(
@@ -61,7 +63,7 @@ def init_db():
         )
         session.add(user)
 
-    categories = ["Deployment", "Research", "Maintenance", "Exploration"]
+    categories = ["Развертывание", "Исследование", "Обслуживание", "Разведка"]
     for cat_name in categories:
         cat = Category(name=cat_name)
         session.add(cat)
@@ -70,7 +72,7 @@ def init_db():
 
     job = Jobs(
         team_leader=1,
-        job="deployment of residential modules 1 and 2",
+        job="развертывание жилых модулей 1 и 2",
         work_size=15,
         collaborators="2, 3",
         is_finished=False
@@ -78,12 +80,13 @@ def init_db():
     session.add(job)
     session.commit()
 
-    deployment_cat = session.query(Category).filter(Category.name == "Deployment").first()
-    job.categories.append(deployment_cat)
-    session.commit()
+    deployment_cat = session.query(Category).filter(Category.name == "Развертывание").first()
+    if deployment_cat:
+        job.categories.append(deployment_cat)
+        session.commit()
 
     dept = Department(
-        title="geological survey",
+        title="геологическая разведка",
         chief=5,
         members="4,5",
         email="geology@mars.org"
@@ -103,7 +106,7 @@ def index():
         job_data.append({
             'id': j.id,
             'job': j.job,
-            'leader_name': f"{leader.surname} {leader.name}" if leader else "Unknown",
+            'leader_name': f"{leader.surname} {leader.name}" if leader else "Неизвестно",
             'work_size': j.work_size,
             'collaborators': j.collaborators,
             'is_finished': j.is_finished,
@@ -241,7 +244,7 @@ def departments():
         dept_data.append({
             'id': d.id,
             'title': d.title,
-            'chief_name': f"{chief.surname} {chief.name}" if chief else "Unknown",
+            'chief_name': f"{chief.surname} {chief.name}" if chief else "Неизвестно",
             'members': d.members,
             'email': d.email,
             'can_edit': current_user.is_authenticated and (current_user.id == d.chief or current_user.id == 1)
@@ -300,5 +303,14 @@ def delete_department(dept_id):
 
 if __name__ == '__main__':
     if not os.path.exists(DB_NAME):
-        init_db()
+        init_db_if_needed()
+    else:
+        engine = create_engine(f'sqlite:///{DB_NAME}')
+        Base.metadata.create_all(engine)
+        session = get_db_session()
+        if not session.query(User).first():
+            session.close()
+            init_db_if_needed()
+        else:
+            session.close()
     app.run(debug=True)

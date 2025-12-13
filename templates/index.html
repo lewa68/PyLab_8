@@ -9,11 +9,11 @@
 
 {% for job in jobs %}
     <div class="job-card">
-        <div class="job-title">Job ID: {{ job.id }} - {{ job.job }}</div>
+        <div class="job-title">ID работы: {{ job.id }} - {{ job.job }}</div>
         <div class="job-meta"><strong>Ответственный:</strong> {{ job.leader_name }}</div>
         <div class="job-meta"><strong>Часы:</strong> {{ job.work_size }}</div>
-        <div class="job-meta"><strong>Участники:</strong> {{ job.collaborators or '-' }}</div>
-        <div class="job-meta"><strong>Категории:</strong> {{ job.categories or '-' }}</div>
+        <div class="job-meta"><strong>Участники:</strong> {{ job.collaborators or '—' }}</div>
+        <div class="job-meta"><strong>Категории:</strong> {{ job.categories or '—' }}</div>
         <div class="job-meta">
             <strong>Статус:</strong>
             <span class="{% if job.is_finished %}finished{% else %}not-finished{% endif %}">

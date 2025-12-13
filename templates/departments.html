@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>🏢 Департаменты</h2>
+
+{% if current_user.is_authenticated %}
+    <a href="{{ url_for('add_department') }}" class="btn btn-add">➕ Добавить департамент</a>
+{% endif %}
+
+{% for d in depts %}
+    <div class="job-card">
+        <div class="job-title">{{ d.title }}</div>
+        <div class="job-meta"><strong>Глава:</strong> {{ d.chief_name }}</div>
+        <div class="job-meta"><strong>Члены:</strong> {{ d.members }}</div>
+        <div class="job-meta"><strong>Email:</strong> {{ d.email }}</div>
+
+        {% if d.can_edit %}
+            <a href="{{ url_for('edit_department', dept_id=d.id) }}" class="btn btn-edit">✏️ Изменить</a>
+            <a href="{{ url_for('delete_department', dept_id=d.id) }}" 
+               class="btn btn-delete"
+               onclick="return confirm('Удалить департамент?')">
+                🗑️ Удалить
+            </a>
+        {% endif %}
+    </div>
+{% else %}
+    <p>Департаментов пока нет.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>✏️ Редактировать работу: {{ job.job }}</h2>
+<form method="post">
+    <label for="job">Описание работы *</label>
+    <textarea id="job" name="job" rows="3" required>{{ job.job }}</textarea>
+
+    <label for="work_size">Объем работы (часы) *</label>
+    <input type="number" id="work_size" name="work_size" value="{{ job.work_size }}" min="1" required>
+
+    <label for="collaborators">Участники (через запятую) *</label>
+    <input type="text" id="collaborators" name="collaborators" value="{{ job.collaborators }}" required>
+
+    <label>Категории</label>
+    {% for cat in categories %}
+        <div class="checkbox-group">
+            <input type="checkbox" name="categories" value="{{ cat.id }}" id="cat_{{ cat.id }}"
+                {% if cat.id in job_cats %}checked{% endif %}>
+            <label for="cat_{{ cat.id }}">{{ cat.name }}</label>
+        </div>
+    {% endfor %}
+
+    <div class="checkbox-group">
+        <input type="checkbox" name="is_finished" id="is_finished" {% if job.is_finished %}checked{% endif %}>
+        <label for="is_finished">Работа завершена</label>
+    </div>
+
+    <button type="submit">Сохранить изменения</button>
+</form>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>✏️ Редактировать департамент: {{ dept.title }}</h2>
+<form method="post">
+    <label for="title">Название департамента *</label>
+    <input type="text" id="title" name="title" value="{{ dept.title }}" required>
+
+    <label for="chief">ID главы департамента *</label>
+    <input type="number" id="chief" name="chief" value="{{ dept.chief }}" min="1" required>
+
+    <label for="members">Члены (через запятую) *</label>
+    <input type="text" id="members" name="members" value="{{ dept.members }}" required>
+
+    <label for="email">Email департамента *</label>
+    <input type="email" id="email" name="email" value="{{ dept.email }}" required>
+
+    <button type="submit">Сохранить изменения</button>
+</form>
+{% endblock %}
